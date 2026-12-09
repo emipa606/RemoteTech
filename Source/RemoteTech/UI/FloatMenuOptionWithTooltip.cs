@@ -25,7 +25,7 @@ public class FloatMenuOptionWithTooltip(
         extraPartOnGUI,
         revalidateWorldClickTarget)
 {
-    public TipSignal Tooltip = tooltip;
+    private readonly TipSignal Tooltip = tooltip;
 
     public override bool DoGUI(Rect rect, bool colonistOrdering, FloatMenu floatMenu)
     {

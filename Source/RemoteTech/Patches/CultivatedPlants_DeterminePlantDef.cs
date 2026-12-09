@@ -10,11 +10,11 @@ namespace RemoteTech.Patches;
 /// </summary>
 [HarmonyPatch(typeof(SymbolResolver_CultivatedPlants), nameof(SymbolResolver_CultivatedPlants.DeterminePlantDef),
     typeof(CellRect))]
-internal class CultivatedPlants_DeterminePlantDef
+internal static class CultivatedPlants_DeterminePlantDef
 {
     public static void Postfix(ref ThingDef __result)
     {
-        if (__result == Resources.Thing.rxPlantSparkweed)
+        if (__result == ResourcesClass.Thing.rxPlantSparkweed)
         {
             __result = ThingDefOf.Plant_Potato;
         }

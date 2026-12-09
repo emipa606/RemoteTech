@@ -44,7 +44,7 @@ public class WorkGiver_InstallUpgrade : WorkGiver_Scanner
 
         if (!status || comp.PawnMeetsSkillRequirement(pawn))
         {
-            return status ? JobMaker.MakeJob(Resources.Job.rxInstallUpgrade, t) : null;
+            return status ? JobMaker.MakeJob(ResourcesClass.Job.rxInstallUpgrade, t) : null;
         }
 
         JobFailReason.Is("SkillTooLowForConstruction".Translate(SkillDefOf.Construction.LabelCap));
@@ -53,7 +53,8 @@ public class WorkGiver_InstallUpgrade : WorkGiver_Scanner
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        var candidates = pawn.Map.designationManager.SpawnedDesignationsOfDef(Resources.Designation.rxInstallUpgrade);
+        var candidates =
+            pawn.Map.designationManager.SpawnedDesignationsOfDef(ResourcesClass.Designation.rxInstallUpgrade);
         foreach (var des in candidates)
         {
             var designatedThing = des.target.Thing;

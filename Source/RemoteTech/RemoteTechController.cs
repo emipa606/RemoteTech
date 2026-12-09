@@ -96,8 +96,6 @@ public class RemoteTechController
     // called from RemoteTechMod.OnSceneLoaded
     public void SceneLoaded(Scene scene)
     {
-        // your original action: PlayerAvoidanceGrids.ClearAllMaps();
-        // already called by the Mod entry on sceneLoaded, keep hook for compatibility
         PlayerAvoidanceGrids.ClearAllMaps();
     }
 
@@ -164,7 +162,7 @@ public class RemoteTechController
             foreach (var explosiveRecipe in GetRecipesRequestingVariant(RecipeVariantType.Sparkpowder))
             {
                 var variant = TryMakeRecipeVariant(explosiveRecipe, RecipeVariantType.Sparkpowder, ThingDefOf.Silver,
-                    Resources.Thing.rxSparkpowder, SilverToSparkpowderRatio, SilverReplacementWorkMultiplier);
+                    ResourcesClass.Thing.rxSparkpowder, SilverToSparkpowderRatio, SilverReplacementWorkMultiplier);
                 if (variant == null)
                 {
                     continue;
@@ -230,12 +228,10 @@ public class RemoteTechController
         variantExtension.Variant |= variant;
 
         var newFixedFilter = new ThingFilter();
-        foreach (var allowedThingDef in recipeOriginal.fixedIngredientFilter.AllowedThingDefs)
+        foreach (var allowedThingDef in recipeOriginal.fixedIngredientFilter.AllowedThingDefs.Where(thingDef =>
+                     thingDef != originalIngredient))
         {
-            if (allowedThingDef != originalIngredient)
-            {
-                newFixedFilter.SetAllow(allowedThingDef, true);
-            }
+            newFixedFilter.SetAllow(allowedThingDef, true);
         }
 
         newFixedFilter.SetAllow(replacementIngredient, true);
@@ -290,14 +286,14 @@ public class RemoteTechController
         {
             var relevantStats = new HashSet<StatDef>();
             var allThings = DefDatabase<ThingDef>.AllDefs.ToArray();
-            foreach (var def in allThings)
+            foreach (var comps in allThings.Select(def => def.comps))
             {
-                if (def.comps.Count <= 0)
+                if (comps.Count <= 0)
                 {
                     continue;
                 }
 
-                foreach (var comp in def.comps)
+                foreach (var comp in comps)
                 {
                     if (comp is not CompProperties_Upgrade upgradeProps)
                     {
@@ -382,11 +378,11 @@ public class RemoteTechController
     private static void RemoveFoamWallsFromMeteoritePool()
     {
         // foam walls are mineable, but should not appear in a meteorite drop
-        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(Resources.Thing.rxFoamWall);
-        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(Resources.Thing.rxFoamWallSmooth);
-        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(Resources.Thing.rxFoamWallBricks);
+        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(ResourcesClass.Thing.rxFoamWall);
+        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(ResourcesClass.Thing.rxFoamWallSmooth);
+        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(ResourcesClass.Thing.rxFoamWallBricks);
         // same for our passable collapsed rock
-        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(Resources.Thing.rxCollapsedRoofRocks);
+        ThingSetMaker_Meteorite.nonSmoothedMineables.Remove(ResourcesClass.Thing.rxCollapsedRoofRocks);
     }
 
     private void PrepareReflection()
@@ -404,11 +400,5 @@ public class RemoteTechController
     public T CloneObject<T>(T obj)
     {
         return (T)objectCloneMethod.Invoke(obj, null);
-    }
-
-    // If other parts of your mod expect a ModLogger, you can create a wrapper or use Log.
-    public void LogMessage(string msg)
-    {
-        Log.Message(msg);
     }
 }

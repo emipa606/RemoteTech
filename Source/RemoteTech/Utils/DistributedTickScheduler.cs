@@ -48,7 +48,7 @@ public class DistributedTickScheduler
         entries.Add(owner, tickableEntry);
     }
 
-    public void UnregisterTickability(Thing owner)
+    private void UnregisterTickability(Thing owner)
     {
         if (!IsRegistered(owner))
         {
@@ -66,7 +66,7 @@ public class DistributedTickScheduler
         entries.Remove(owner);
     }
 
-    public bool IsRegistered(Thing owner)
+    private bool IsRegistered(Thing owner)
     {
         return entries.ContainsKey(owner);
     }
@@ -150,7 +150,7 @@ public class DistributedTickScheduler
         public readonly Thing owner = owner;
     }
 
-    private class ListTicker(int tickInterval, DistributedTickScheduler scheduler)
+    private sealed class ListTicker(int tickInterval, DistributedTickScheduler scheduler)
     {
         public readonly int tickInterval = tickInterval;
 

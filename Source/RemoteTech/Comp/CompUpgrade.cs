@@ -102,17 +102,17 @@ public class CompUpgrade : ThingComp, IThingHolder
                         return;
                     }
 
-                    if (!wantsWork && parent.ParentHolder is not Map)
+                    switch (wantsWork)
                     {
-                        Messages.Message("Upgrade_uneqip_message".Translate(), parent, MessageTypeDefOf.RejectInput);
-                        return;
-                    }
-
-                    if (!wantsWork && parent.Map.mapPawns.FreeColonists.All(p => !PawnMeetsSkillRequirement(p)))
-                    {
-                        Messages.Message("Upgrade_needSkills_message".Translate(Props.constructionSkillPrerequisite),
-                            MessageTypeDefOf.RejectInput);
-                        return;
+                        case false when parent.ParentHolder is not Map:
+                            Messages.Message("Upgrade_uneqip_message".Translate(), parent,
+                                MessageTypeDefOf.RejectInput);
+                            return;
+                        case false when parent.Map.mapPawns.FreeColonists.All(p => !PawnMeetsSkillRequirement(p)):
+                            Messages.Message(
+                                "Upgrade_needSkills_message".Translate(Props.constructionSkillPrerequisite),
+                                MessageTypeDefOf.RejectInput);
+                            return;
                     }
 
                     wantsWork = !wantsWork;
@@ -124,7 +124,7 @@ public class CompUpgrade : ThingComp, IThingHolder
                     UpdateDesignation();
                 },
                 isActive = () => wantsWork,
-                icon = Resources.Textures.rxUIUpgrade
+                icon = ResourcesClass.Textures.rxUIUpgrade
             };
         }
     }
@@ -269,6 +269,6 @@ public class CompUpgrade : ThingComp, IThingHolder
         }
 
         var anyWantsWork = parent.AllComps.OfType<CompUpgrade>().Any(c => c.WantsWork);
-        parent.ToggleDesignation(Resources.Designation.rxInstallUpgrade, anyWantsWork);
+        parent.ToggleDesignation(ResourcesClass.Designation.rxInstallUpgrade, anyWantsWork);
     }
 }

@@ -10,10 +10,10 @@ public class CompChemicalExplosive : CompCustomExplosive
 {
     private CompProperties_ChemicalExplosive customProps;
 
-    public override void Initialize(CompProperties p)
+    public override void Initialize(CompProperties props)
     {
-        base.Initialize(p);
-        customProps = (CompProperties_ChemicalExplosive)p;
+        base.Initialize(props);
+        customProps = (CompProperties_ChemicalExplosive)props;
     }
 
     protected override void Detonate()
@@ -41,19 +41,16 @@ public class CompChemicalExplosive : CompCustomExplosive
                                          (existingThing ? 0 : 1));
             }
         }
-        else if (thing is GasCloud cloud)
+        else if (thing is GasCloud cloud && customProps.gasConcentration > 0)
         {
-            if (customProps.gasConcentration > 0)
-            {
-                cloud.ReceiveConcentration(customProps.gasConcentration * stackCount);
-            }
+            cloud.ReceiveConcentration(customProps.gasConcentration * stackCount);
         }
     }
 
-    public override void PostDestroy(DestroyMode mode, Map map)
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
-        base.PostDestroy(mode, map);
-        if (map != null && mode == DestroyMode.KillFinalize && customProps.breakSound != null)
+        base.PostDestroy(mode, previousMap);
+        if (previousMap != null && mode == DestroyMode.KillFinalize && customProps.breakSound != null)
         {
             customProps.breakSound.PlayOneShot(parent);
         }

@@ -10,7 +10,7 @@ public class CompStatPower : CompPowerTrader
 {
     private const int UpdateEveryTicks = 30;
 
-    protected virtual float PowerConsumption => parent.GetStatValue(Resources.Stat.rxPowerConsumption);
+    protected virtual float PowerConsumption => parent.GetStatValue(ResourcesClass.Stat.rxPowerConsumption);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {

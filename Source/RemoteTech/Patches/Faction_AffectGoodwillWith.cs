@@ -20,7 +20,7 @@ namespace RemoteTech.Patches;
     typeof(HistoryEventDef),
     typeof(GlobalTargetInfo)
 )]
-internal class Faction_AffectGoodwillWith
+internal static class Faction_AffectGoodwillWith
 {
     private static bool patchApplied;
 

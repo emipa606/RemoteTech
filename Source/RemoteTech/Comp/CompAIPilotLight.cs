@@ -139,7 +139,7 @@ public class CompAIPilotLight : ThingComp
         blinkSquintAnim.UpdateIfUnpaused();
         offsetXAnim.UpdateIfUnpaused();
         offsetZAnim.UpdateIfUnpaused();
-        RemoteTechUtility.DrawFlareOverlay(Resources.Graphics.FlareOverlayNormal,
+        RemoteTechUtility.DrawFlareOverlay(ResourcesClass.Graphics.FlareOverlayNormal,
             parent.DrawPos + new Vector3(offsetXAnim.value, 0, offsetZAnim.value) + Altitudes.AltIncVect, blinker,
             1f, blinkAnim.value * blinkSquintAnim.value);
     }
@@ -192,9 +192,6 @@ public class CompAIPilotLight : ThingComp
                 {
                     sb.Append(c);
                     sb.Append(c);
-                }
-                else if (Rand.Chance(.15f))
-                {
                 }
                 else if (Rand.Chance(.20f))
                 {

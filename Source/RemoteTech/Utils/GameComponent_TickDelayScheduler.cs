@@ -26,7 +26,6 @@ public class GameComponent_TickDelayScheduler : GameComponent
         var ticksGame = Find.TickManager.TicksGame;
         scheduler?.Tick(ticksGame);
         distScheduler?.Tick(ticksGame);
-        //base.GameComponentTick();
     }
 
     public void InitTDS()
@@ -38,9 +37,7 @@ public class GameComponent_TickDelayScheduler : GameComponent
 
         scheduler = new TickDelayScheduler();
         var ticks = Find.TickManager.TicksGame;
-        //Log.Message($"Initializing scheduler at ticks: {ticks}");
         scheduler.Initialize(ticks);
-        //Log.Message($"Last processed tick: {scheduler.lastProcessedTick}");
     }
 
     public void InitDTS()
@@ -52,21 +49,17 @@ public class GameComponent_TickDelayScheduler : GameComponent
 
         distScheduler = new DistributedTickScheduler();
         var ticks = Find.TickManager.TicksGame;
-        //Log.Message($"Initializing scheduler at ticks: {ticks}");
         distScheduler.Initialize(ticks);
-        //Log.Message($"Last processed tick: {scheduler.lastProcessedTick}");
     }
 
     public override void StartedNewGame()
     {
-        //Log.Message("StartedNewGame called");
         InitTDS();
         InitDTS();
     }
 
     public override void LoadedGame()
     {
-        //Log.Message("LoadedGame called");
         InitTDS();
         InitDTS();
     }

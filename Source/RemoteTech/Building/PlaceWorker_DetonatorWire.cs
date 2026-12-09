@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Verse;
 
 namespace RemoteTech;
@@ -15,21 +16,20 @@ public class PlaceWorker_DetonatorWire : PlaceWorker
         Thing thingToIgnore = null, Thing thing = null)
     {
         var thingList = loc.GetThingList(map);
-        foreach (var tile in thingList)
+        foreach (var def in thingList.Select(tile => tile.def))
         {
-            if (tile.def == null)
+            if (def == null)
             {
                 return false;
             }
 
-            if (tile.def.HasComp(compTypeTransmitter) || tile.def.HasComp(compTypeCrossing))
+            if (def.HasComp(compTypeTransmitter) || def.HasComp(compTypeCrossing))
             {
                 return false;
             }
 
-            if (tile.def.entityDefToBuild is ThingDef thingDef && (thingDef.HasComp(compTypeTransmitter) ||
-                                                                   tile.def
-                                                                       .HasComp(compTypeCrossing)))
+            if (def.entityDefToBuild is ThingDef thingDef &&
+                (thingDef.HasComp(compTypeTransmitter) || def.HasComp(compTypeCrossing)))
             {
                 return false;
             }

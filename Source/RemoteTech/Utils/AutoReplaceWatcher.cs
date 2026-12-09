@@ -126,37 +126,34 @@ public class AutoReplaceWatcher : IExposable
             throw new ArgumentNullException(nameof(name));
         }
 
-        if (ExposeMode == LoadSaveMode.Inactive)
+        switch (ExposeMode)
         {
-            throw new InvalidOperationException("Values can only be exposed during IAutoReplaceExposable callbacks"
-            );
-        }
-
-        if (ExposeMode == LoadSaveMode.LoadingVars)
-        {
-            if (currentVars.TryGetValue(name, out var storedValue))
+            case LoadSaveMode.Inactive:
+                throw new InvalidOperationException("Values can only be exposed during IAutoReplaceExposable callbacks"
+                );
+            case LoadSaveMode.LoadingVars:
             {
-                try
+                if (currentVars.TryGetValue(name, out var storedValue))
                 {
-                    value = (T)Convert.ChangeType(storedValue, typeof(T));
-                    //RemoteTechController.Instance.Logger.Message($"Loaded {value} as {name}");
-                    return;
+                    try
+                    {
+                        value = (T)Convert.ChangeType(storedValue, typeof(T));
+                        return;
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Error(
+                            $"Failed to parse value \"{storedValue}\" as {typeof(T).Name}, using fallback value. Exception was: {e}"
+                        );
+                    }
                 }
-                catch (Exception e)
-                {
-                    Log.Error(
-                        $"Failed to parse value \"{storedValue}\" as {typeof(T).Name}, using fallback value. Exception was: {e}"
-                    );
-                }
-            }
 
-            value = fallbackValue;
-            //RemoteTechController.Instance.Logger.Message($"Loaded fallback {value} as {name}");
-        }
-        else if (ExposeMode == LoadSaveMode.Saving)
-        {
-            //RemoteTechController.Instance.Logger.Message($"Saving {value} as {name}");
-            currentVars[name] = value?.ToString();
+                value = fallbackValue;
+                break;
+            }
+            case LoadSaveMode.Saving:
+                currentVars[name] = value?.ToString();
+                break;
         }
     }
 
@@ -225,7 +222,7 @@ public class AutoReplaceWatcher : IExposable
         }
     }
 
-    private class ReplacementEntry : IExposable
+    private sealed class ReplacementEntry : IExposable
     {
         public IntVec3 position;
         public Dictionary<string, string> savedVars;

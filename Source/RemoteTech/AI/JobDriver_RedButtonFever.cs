@@ -27,7 +27,7 @@ public class JobDriver_RedButtonFever : JobDriver
         {
             initAction = () =>
             {
-                ((IRedButtonFeverTarget)TargetThingA).RedButtonFeverDoInteraction(pawn);
+                ((IRedButtonFeverTarget)TargetThingA)?.RedButtonFeverDoInteraction(pawn);
                 if (pawn.InMentalState)
                 {
                     pawn.mindState.mentalStateHandler.CurState.RecoverFromState();

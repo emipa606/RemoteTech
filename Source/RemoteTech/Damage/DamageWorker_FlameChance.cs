@@ -10,24 +10,24 @@ namespace RemoteTech;
 /// </summary>
 public class DamageWorker_FlameChance : DamageWorker_AddInjury
 {
-    public override DamageResult Apply(DamageInfo dinfo, Thing victim)
+    public override DamageResult Apply(DamageInfo dinfo, Thing thing)
     {
         if (!ShouldCreateFire())
         {
-            return base.Apply(dinfo, victim);
+            return base.Apply(dinfo, thing);
         }
 
         if (!dinfo.InstantPermanentInjury)
         {
-            victim.TryAttachFire(Rand.Range(0.15f, 0.25f), null);
+            thing.TryAttachFire(Rand.Range(0.15f, 0.25f), null);
         }
 
-        if (victim is Pawn pawn && pawn.Faction == Faction.OfPlayer)
+        if (thing is Pawn pawn && pawn.Faction == Faction.OfPlayer)
         {
             Find.TickManager.slower.SignalForceNormalSpeedShort();
         }
 
-        return base.Apply(dinfo, victim);
+        return base.Apply(dinfo, thing);
     }
 
     public override void ExplosionAffectCell(Explosion explosion, IntVec3 c, List<Thing> damagedThings,

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -15,12 +16,9 @@ public class WorkGiver_IPawnDetonateable : WorkGiver_Scanner
     {
         var buildings = pawn.Map.listerBuildings.allBuildingsColonist;
 
-        foreach (var building in buildings)
+        foreach (var building in buildings.Where(b => b is IPawnDetonateable))
         {
-            if (building is IPawnDetonateable)
-            {
-                yield return building;
-            }
+            yield return building;
         }
     }
 
@@ -54,7 +52,7 @@ public class WorkGiver_IPawnDetonateable : WorkGiver_Scanner
             return null;
         }
 
-        var jobDef = Resources.Job.rxDetonateExplosives;
+        var jobDef = ResourcesClass.Job.rxDetonateExplosives;
         return JobMaker.MakeJob(jobDef, t);
     }
 }

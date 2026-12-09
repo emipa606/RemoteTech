@@ -97,7 +97,7 @@ public class Building_DetonatorWire : Building
             {
                 toggleAction = DryGizmoAction,
                 isActive = () => wantDrying,
-                icon = Resources.Textures.rxUIDryOff,
+                icon = ResourcesClass.Textures.rxUIDryOff,
                 defaultLabel = "Wire_dry_label".Translate(),
                 defaultDesc = "Wire_dry_desc".Translate(),
                 hotKey = KeyBindingDefOf.Misc1
@@ -168,6 +168,6 @@ public class Building_DetonatorWire : Building
 
     private void UpdateDesignation()
     {
-        this.ToggleDesignation(Resources.Designation.rxDetonatorWireDryOff, wantDrying);
+        this.ToggleDesignation(ResourcesClass.Designation.rxDetonatorWireDryOff, wantDrying);
     }
 }

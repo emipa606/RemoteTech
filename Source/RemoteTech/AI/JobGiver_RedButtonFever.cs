@@ -36,7 +36,7 @@ public class JobGiver_RedButtonFever : ThinkNode_JobGiver
                 : PathEndMode.ClosestTouch;
             if (targetThing != null && pawn.CanReach(targetThing, pathEndMode, Danger.Deadly))
             {
-                return JobMaker.MakeJob(Resources.Job.rxRedButtonFever, targetThing);
+                return JobMaker.MakeJob(ResourcesClass.Job.rxRedButtonFever, targetThing);
             }
         }
 

@@ -25,7 +25,7 @@ public class CompGlowerToggleable : CompGlower
         Props.glowRadius = enable ? originalGlowRadius : 0f;
         // reset cache in parent class
         RemoteTechController.Instance.CompGlowerGlowOnField.SetValue(this,
-            !(bool)RemoteTechController.Instance.CompGlowerShouldBeLitProperty.GetValue(this, null));
+            !(bool)(RemoteTechController.Instance.CompGlowerShouldBeLitProperty.GetValue(this, null) ?? false));
         UpdateLit(parent.Map);
     }
 }

@@ -32,7 +32,7 @@ public class Building_RemoteExplosiveEmp : Building_RemoteExplosive
             return;
         }
 
-        Resources.Sound.rxEmpCharge.PlayOneShot(this);
+        ResourcesClass.Sound.rxEmpCharge.PlayOneShot(this);
         chargeSoundRequested = false;
     }
 }

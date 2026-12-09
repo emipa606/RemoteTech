@@ -28,7 +28,7 @@ public class PortableDetonator : Apparel
 
     private bool rangeOverlayVisible;
 
-    private int MaxNumUses => Mathf.RoundToInt(this.GetStatValue(Resources.Stat.rxPortableDetonatorNumUses));
+    private int MaxNumUses => Mathf.RoundToInt(this.GetStatValue(ResourcesClass.Stat.rxPortableDetonatorNumUses));
 
     private int NumUsesLeft
     {
@@ -73,10 +73,10 @@ public class PortableDetonator : Apparel
         {
             action = OnGizmoActivation,
             mouseOverCallback = OnMouseOverGizmo,
-            icon = Resources.Textures.rxUIDetonatorPortable,
+            icon = ResourcesClass.Textures.rxUIDetonatorPortable,
             defaultLabel = "PortableDetonator_detonateChannel_label".Translate(Channel),
             defaultDesc = $"{DetonateButtonDesc}\n{GetInspectString()}",
-            hotKey = Resources.KeyBinging.rxPortableDetonatorDetonate,
+            hotKey = ResourcesClass.KeyBinging.rxPortableDetonatorDetonate,
             Disabled = !wearer.IsColonist || wearer.Dead || wearer.InMentalState
         };
         if (channelsUpgrade == null || channelsComp == null)

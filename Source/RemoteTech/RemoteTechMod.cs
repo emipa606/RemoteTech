@@ -15,9 +15,9 @@ namespace RemoteTech;
 // queues a LongEvent to call the old DefsLoaded logic after defs are available.
 public class RemoteTechMod : Mod
 {
-    public static RemoteTechMod Instance;
+    private static RemoteTechMod Instance;
     private static string currentVersion;
-    public readonly RemoteTechSettings Settings;
+    private readonly RemoteTechSettings Settings;
 
     public RemoteTechMod(ModContentPack content) : base(content)
     {
@@ -105,7 +105,7 @@ public class RemoteTechMod : Mod
         }
 
         Instance.Settings.Write();
-        xml.Root.Element(modNodeName)?.Remove();
+        xml.Root?.Element(modNodeName)?.Remove();
         xml.Save(hugsLibConfig);
 
         Log.Message($"[{modNodeName}]: Imported old HugLib-settings");

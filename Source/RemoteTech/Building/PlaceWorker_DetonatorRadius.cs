@@ -21,7 +21,7 @@ public class PlaceWorker_DetonatorRadius : PlaceWorker
         else
         {
             // preparing to build
-            var radiusStat = def.GetStatValueAbstract(Resources.Stat.rxSignalRange);
+            var radiusStat = def.GetStatValueAbstract(ResourcesClass.Stat.rxSignalRange);
             if (radiusStat > 0f)
             {
                 GenDraw.DrawRadiusRing(center, radiusStat);

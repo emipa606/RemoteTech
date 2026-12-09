@@ -30,7 +30,7 @@ public class ValueInterpolator : IExposable
     {
     }
 
-    public ValueInterpolator(float value = 0f)
+    public ValueInterpolator(float value)
     {
         this.value = value;
     }
@@ -57,6 +57,11 @@ public class ValueInterpolator : IExposable
         }
 
         if (curveName.NullOrEmpty())
+        {
+            return;
+        }
+
+        if (curveName == null)
         {
             return;
         }

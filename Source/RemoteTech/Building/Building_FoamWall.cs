@@ -94,9 +94,9 @@ public class Building_FoamWall : Mineable, IThingHolder
         {
             yield return new Command_Action
             {
-                icon = Resources.Textures.WallSmoothMenuIcon,
+                icon = ResourcesClass.Textures.WallSmoothMenuIcon,
                 action = () => Find.WindowStack.Add(new FloatMenu([
-                    ..wallProps.smoothVariants.Select(wallDef => new FloatMenuOption(wallDef.label.CapitalizeFirst(),
+                    .. wallProps.smoothVariants.Select(wallDef => new FloatMenuOption(wallDef.label.CapitalizeFirst(),
                         () =>
                         {
                             var selectedWalls = Find.Selector.SelectedObjects.OfType<Building_FoamWall>()
@@ -104,7 +104,7 @@ public class Building_FoamWall : Mineable, IThingHolder
                             foreach (var wall in selectedWalls)
                             {
                                 wall.smoothingReplacementDef = wallDef;
-                                wall.ToggleDesignation(Resources.Designation.rxFoamWallSmooth, true);
+                                wall.ToggleDesignation(ResourcesClass.Designation.rxFoamWallSmooth, true);
                             }
                         }))
                 ])),
@@ -147,7 +147,8 @@ public class Building_FoamWall : Mineable, IThingHolder
             {
                 foreach (var partRecord in pawn.RaceProps.body.GetPartsWithTag(BodyPartTagDefOf.BreathingSource))
                 {
-                    pawn.TakeDamage(new DamageInfo(Resources.Damage.rxFoamWallStuck, 9999, 0f, -1f, wall, partRecord));
+                    pawn.TakeDamage(new DamageInfo(ResourcesClass.Damage.rxFoamWallStuck, 9999, 0f, -1f, wall,
+                        partRecord));
                 }
             }
             else if (thing.def.plant != null)

@@ -8,7 +8,7 @@ namespace RemoteTech;
 /// <summary>
 ///     Autofilled repository of all external resources referenced in the code
 /// </summary>
-public static class Resources
+public static class ResourcesClass
 {
     [DefOf]
     public static class Sound

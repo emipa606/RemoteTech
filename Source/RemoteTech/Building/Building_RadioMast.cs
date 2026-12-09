@@ -43,7 +43,7 @@ public class Building_RadioMast : Building
                       Mathf.Max(.1f, props.blinkerIntervalNormal))) * FlareAlphaLevels) / FlareAlphaLevels;
         if (alpha > 0)
         {
-            RemoteTechUtility.DrawFlareOverlay(Resources.Graphics.FlareOverlayGreen, DrawPos, props, alpha);
+            RemoteTechUtility.DrawFlareOverlay(ResourcesClass.Graphics.FlareOverlayGreen, DrawPos, props, alpha);
         }
     }
 }

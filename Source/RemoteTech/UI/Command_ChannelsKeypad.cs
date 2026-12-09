@@ -50,7 +50,7 @@ public class Command_ChannelsKeypad : Command_ChannelsBasic
         return 139f;
     }
 
-    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms _)
+    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
     {
         const int rowSize = 4, padding = 6, gizmoHeight = 75, buttonSpacing = 1;
         var totalRect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), gizmoHeight);
@@ -63,20 +63,21 @@ public class Command_ChannelsKeypad : Command_ChannelsBasic
             var channel = i + 1;
             var buttonRect = new Rect(contentRect.x + (i % rowSize * (ButtonSize + buttonSpacing)),
                 contentRect.y + (i / (float)rowSize * (ButtonSize + buttonSpacing)), ButtonSize, ButtonSize);
-            Graphics.DrawTexture(buttonRect, Resources.Textures.rxUIChannelKeypadAtlas,
-                Resources.Textures.KeypadAtlasCoords.Keys[i], ButtonSize, 0, 0, 0);
+            Graphics.DrawTexture(buttonRect, ResourcesClass.Textures.rxUIChannelKeypadAtlas,
+                ResourcesClass.Textures.KeypadAtlasCoords.Keys[i], ButtonSize, 0, 0, 0);
             var channelIsPopulated = channelPopulation != null && channelPopulation.ContainsKey(channel);
-            var outline = Resources.Textures.KeypadAtlasCoords.OutlineOff;
+            var outline = ResourcesClass.Textures.KeypadAtlasCoords.OutlineOff;
             if (channel == selectedChannel)
             {
-                outline = Resources.Textures.KeypadAtlasCoords.OutlineSelected;
+                outline = ResourcesClass.Textures.KeypadAtlasCoords.OutlineSelected;
             }
             else if (channelIsPopulated)
             {
-                outline = Resources.Textures.KeypadAtlasCoords.OutlineHighlight;
+                outline = ResourcesClass.Textures.KeypadAtlasCoords.OutlineHighlight;
             }
 
-            Graphics.DrawTexture(buttonRect, Resources.Textures.rxUIChannelKeypadAtlas, outline, ButtonSize, 0, 0, 0);
+            Graphics.DrawTexture(buttonRect, ResourcesClass.Textures.rxUIChannelKeypadAtlas, outline, ButtonSize, 0, 0,
+                0);
             if (!Mouse.IsOver(buttonRect))
             {
                 continue;
@@ -90,7 +91,7 @@ public class Command_ChannelsKeypad : Command_ChannelsBasic
             }
 
             // list number of charges of each type on this channel
-            var tipText = channelPopulation[channel]
+            var tipText = channelPopulation?[channel]
                 .Select(r => r.LabelNoCount)
                 .GroupBy(s => s)
                 .OrderByDescending(g => g.Count())
@@ -165,15 +166,15 @@ public class Command_ChannelsKeypad : Command_ChannelsBasic
         Find.Selector.ClearSelection();
         charges.ForEach(t =>
         {
-            if (t is Thing)
+            switch (t)
             {
-                Find.Selector.Select(t);
-            }
-
-            // ReSharper disable once SuspiciousTypeConversion.Global <- support for Comp receivers by other mods
-            if (t is ThingComp tc)
-            {
-                Find.Selector.Select(tc.parent);
+                case Thing:
+                    Find.Selector.Select(t);
+                    break;
+                // ReSharper disable once SuspiciousTypeConversion.Global <- support for Comp receivers by other mods
+                case ThingComp tc:
+                    Find.Selector.Select(tc.parent);
+                    break;
             }
         });
     }

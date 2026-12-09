@@ -9,9 +9,9 @@ public class Command_ChannelsBasic : Command
 {
     private static readonly Texture2D[] UITex_ChannelsBasic =
     [
-        Resources.Textures.rxUIChannelBasic1,
-        Resources.Textures.rxUIChannelBasic2,
-        Resources.Textures.rxUIChannelBasic3
+        ResourcesClass.Textures.rxUIChannelBasic1,
+        ResourcesClass.Textures.rxUIChannelBasic2,
+        ResourcesClass.Textures.rxUIChannelBasic3
     ];
 
     private readonly Action<int> activateCallback;
@@ -23,10 +23,10 @@ public class Command_ChannelsBasic : Command
         this.selectedChannel = selectedChannel;
         this.activateCallback = activateCallback;
         icon = UITex_ChannelsBasic[Mathf.Clamp(selectedChannel - 1, 0, UITex_ChannelsBasic.Length - 1)];
-        activateSound = Resources.Sound.rxDialClick;
+        activateSound = ResourcesClass.Sound.rxDialClick;
         defaultDesc = "RemoteExplosive_detonatorChannelChanger_desc".Translate();
         defaultLabel = GetLabelForChannel(selectedChannel, switching);
-        hotKey = Resources.KeyBinging.rxNextChannel;
+        hotKey = ResourcesClass.KeyBinging.rxNextChannel;
     }
 
     public override void ProcessInput(Event ev)

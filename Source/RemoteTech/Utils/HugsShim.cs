@@ -102,13 +102,14 @@ public static class HugsLibUtility
             }
 
             var designation = map.designationManager.DesignationAt(pos, def);
-            if (enable && designation == null)
+            switch (enable)
             {
-                map.designationManager.AddDesignation(new Designation(pos, def));
-            }
-            else if (!enable && designation != null)
-            {
-                map.designationManager.RemoveDesignation(designation);
+                case true when designation == null:
+                    map.designationManager.AddDesignation(new Designation(pos, def));
+                    break;
+                case false when designation != null:
+                    map.designationManager.RemoveDesignation(designation);
+                    break;
             }
         }
 

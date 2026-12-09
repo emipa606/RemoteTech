@@ -103,9 +103,9 @@ public class Building_DetonatorTable : Building, IPawnDetonateable, IRedButtonFe
             };
         }
 
-        detonate.icon = Resources.Textures.rxUIDetonate;
+        detonate.icon = ResourcesClass.Textures.rxUIDetonate;
         detonate.defaultDesc = "DetonatorTable_detonate_desc".Translate();
-        detonate.hotKey = Resources.KeyBinging.rxRemoteTableDetonate;
+        detonate.hotKey = ResourcesClass.KeyBinging.rxRemoteTableDetonate;
         yield return detonate;
 
         var c = channels?.GetChannelGizmo();

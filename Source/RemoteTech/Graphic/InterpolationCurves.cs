@@ -39,7 +39,7 @@ public static class InterpolationCurves
         return t;
     }
 
-    private class Quadratic
+    private static class Quadratic
     {
         public static float In(float t)
         {
@@ -62,7 +62,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Cubic
+    private static class Cubic
     {
         public static float In(float t)
         {
@@ -85,7 +85,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Quartic
+    private static class Quartic
     {
         public static float In(float t)
         {
@@ -108,7 +108,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Quintic
+    private static class Quintic
     {
         public static float In(float t)
         {
@@ -131,7 +131,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Sinusoidal
+    private static class Sinusoidal
     {
         public static float In(float t)
         {
@@ -149,7 +149,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Exponential
+    private static class Exponential
     {
         public static float In(float t)
         {
@@ -163,14 +163,12 @@ public static class InterpolationCurves
 
         public static float InOut(float t)
         {
-            if (t == 0f)
+            switch (t)
             {
-                return 0f;
-            }
-
-            if (t == 1f)
-            {
-                return 1f;
+                case 0f:
+                    return 0f;
+                case 1f:
+                    return 1f;
             }
 
             if ((t *= 2f) < 1f)
@@ -182,7 +180,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Circular
+    private static class Circular
     {
         public static float In(float t)
         {
@@ -205,36 +203,32 @@ public static class InterpolationCurves
         }
     }
 
-    private class Elastic
+    private static class Elastic
     {
         public static float In(float t)
         {
-            if (t == 0)
+            switch (t)
             {
-                return 0;
+                case 0:
+                    return 0;
+                case 1:
+                    return 1;
+                default:
+                    return -Mathf.Pow(2f, 10f * (t -= 1f)) * Mathf.Sin((t - 0.1f) * (2f * Mathf.PI) / 0.4f);
             }
-
-            if (t == 1)
-            {
-                return 1;
-            }
-
-            return -Mathf.Pow(2f, 10f * (t -= 1f)) * Mathf.Sin((t - 0.1f) * (2f * Mathf.PI) / 0.4f);
         }
 
         public static float Out(float t)
         {
-            if (t == 0)
+            switch (t)
             {
-                return 0;
+                case 0:
+                    return 0;
+                case 1:
+                    return 1;
+                default:
+                    return (Mathf.Pow(2f, -10f * t) * Mathf.Sin((t - 0.1f) * (2f * Mathf.PI) / 0.4f)) + 1f;
             }
-
-            if (t == 1)
-            {
-                return 1;
-            }
-
-            return (Mathf.Pow(2f, -10f * t) * Mathf.Sin((t - 0.1f) * (2f * Mathf.PI) / 0.4f)) + 1f;
         }
 
         public static float InOut(float t)
@@ -248,7 +242,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Back
+    private static class Back
     {
         private static readonly float s = 1.70158f;
         private static readonly float s2 = 2.5949095f;
@@ -274,7 +268,7 @@ public static class InterpolationCurves
         }
     }
 
-    private class Bounce
+    private static class Bounce
     {
         public static float In(float t)
         {
@@ -283,22 +277,17 @@ public static class InterpolationCurves
 
         public static float Out(float t)
         {
-            if (t < 1f / 2.75f)
+            switch (t)
             {
-                return 7.5625f * t * t;
+                case < 1f / 2.75f:
+                    return 7.5625f * t * t;
+                case < 2f / 2.75f:
+                    return (7.5625f * (t -= 1.5f / 2.75f) * t) + 0.75f;
+                case < 2.5f / 2.75f:
+                    return (7.5625f * (t -= 2.25f / 2.75f) * t) + 0.9375f;
+                default:
+                    return (7.5625f * (t -= 2.625f / 2.75f) * t) + 0.984375f;
             }
-
-            if (t < 2f / 2.75f)
-            {
-                return (7.5625f * (t -= 1.5f / 2.75f) * t) + 0.75f;
-            }
-
-            if (t < 2.5f / 2.75f)
-            {
-                return (7.5625f * (t -= 2.25f / 2.75f) * t) + 0.9375f;
-            }
-
-            return (7.5625f * (t -= 2.625f / 2.75f) * t) + 0.984375f;
         }
 
         public static float InOut(float t)

@@ -32,7 +32,7 @@ public class Building_DetonatorManual : Building, IGraphicVariantProvider, IPawn
         wantDetonation = false;
         currentVariant = VisualVariant.PlungerDown;
         plungerExpireTime = Time.realtimeSinceStartup + PlungerDownTime;
-        Resources.Sound.rxDetonatorLever.PlayOneShot(new TargetInfo(Position, Map));
+        ResourcesClass.Sound.rxDetonatorLever.PlayOneShot(new TargetInfo(Position, Map));
         var transmitterComp = GetComp<CompWiredDetonationSender>();
         transmitterComp?.SendNewSignal();
     }
@@ -71,9 +71,9 @@ public class Building_DetonatorManual : Building, IGraphicVariantProvider, IPawn
             };
         }
 
-        detonate.icon = Resources.Textures.rxUIDetonateManual;
+        detonate.icon = ResourcesClass.Textures.rxUIDetonateManual;
         detonate.defaultDesc = "DetonatorManual_detonate_desc".Translate();
-        detonate.hotKey = Resources.KeyBinging.rxRemoteTableDetonate;
+        detonate.hotKey = ResourcesClass.KeyBinging.rxRemoteTableDetonate;
         yield return detonate;
 
         foreach (var g in base.GetGizmos())

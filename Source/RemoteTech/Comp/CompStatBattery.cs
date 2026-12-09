@@ -38,7 +38,7 @@ public class CompStatBattery : CompPowerBattery
         props = RemoteTechController.Instance.CloneObject(props); // make a copy of our props so we can manipulate them
         this.RequireComponent(BatteryProps);
         base.PostSpawnSetup(respawningAfterLoad);
-        statMaxEnergy = parent.GetCachedStat(Resources.Stat.rxPowerCapacity);
+        statMaxEnergy = parent.GetCachedStat(ResourcesClass.Stat.rxPowerCapacity);
         UpdateStoredEnergyMax();
         if (statMaxEnergy <= 0f)
         {
@@ -66,8 +66,8 @@ public class CompStatBattery : CompPowerBattery
             center = parent.DrawPos + bProps.barOffset,
             size = bProps.barSize,
             fillPercent = fillPercent,
-            filledMat = Resources.Materials.BatteryBarFilledMat,
-            unfilledMat = Resources.Materials.BatteryBarUnfilledMat,
+            filledMat = ResourcesClass.Materials.BatteryBarFilledMat,
+            unfilledMat = ResourcesClass.Materials.BatteryBarUnfilledMat,
             margin = bProps.barMargin,
             rotation = rotation
         };

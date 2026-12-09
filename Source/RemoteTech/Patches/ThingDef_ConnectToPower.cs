@@ -8,7 +8,7 @@ namespace RemoteTech.Patches;
 ///     Allows types extending CompPowerTrader to be recognized as power grid connectables
 /// </summary>
 [HarmonyPatch(typeof(ThingDef), nameof(ThingDef.ConnectToPower), MethodType.Getter)]
-internal class ThingDef_ConnectToPower
+internal static class ThingDef_ConnectToPower
 {
     public static void Postfix(ThingDef __instance, ref bool __result)
     {

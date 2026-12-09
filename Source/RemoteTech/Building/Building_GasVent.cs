@@ -23,7 +23,7 @@ public class Building_GasVent : Building
     {
         base.SpawnSetup(map, respawningAfterLoad);
         powerComp = GetComp<CompPowerTrader>();
-        statVentAmount = this.GetCachedStat(Resources.Stat.rxVentingPower);
+        statVentAmount = this.GetCachedStat(ResourcesClass.Stat.rxVentingPower);
         targetCell = Position + IntVec3.North.RotatedBy(Rotation);
         sourceCell = Position + IntVec3.South.RotatedBy(Rotation);
         ventProps = def.building as BuildingProperties_GasVent;

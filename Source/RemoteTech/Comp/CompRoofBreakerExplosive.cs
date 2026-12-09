@@ -6,7 +6,6 @@ using Verse.Sound;
 namespace RemoteTech;
 
 // A mining explosive that is able to break thick mountain roof
-// TODO: Add postfix to AutoBuildRoofZoneSetter to remove roof orders over collapsed rock, make collapsed rock impassable again
 public class CompRoofBreakerExplosive : CompMiningExplosive
 {
     private const int RoofFilthAmount = 3;
@@ -67,8 +66,6 @@ public class CompRoofBreakerExplosive : CompMiningExplosive
                 // check if valid
                 if (tickDelayScheduler == null || tickDelayScheduler.lastProcessedTick < 0)
                 {
-                    //Log.Message($"Last processed tick: {tickDelayScheduler?.lastProcessedTick}");
-                    //Log.Warning("TickDelayScheduler is either null or not initialized.");
                     throw new Exception("TickDelayScheduler is either null or not initialized");
                 }
 
@@ -85,14 +82,14 @@ public class CompRoofBreakerExplosive : CompMiningExplosive
 
         if (anyThickRoofAffected)
         {
-            Resources.Sound.rxMiningCavein.PlayOneShot(new TargetInfo(position, map));
+            ResourcesClass.Sound.rxMiningCavein.PlayOneShot(new TargetInfo(position, map));
         }
     }
 
     private static void CollapseRockOnCell(IntVec3 cell, Map map)
     {
         CrushThingsUnderCollapsingRock(cell, map);
-        var rock = GenSpawn.Spawn(Resources.Thing.rxCollapsedRoofRocks, cell, map);
+        var rock = GenSpawn.Spawn(ResourcesClass.Thing.rxCollapsedRoofRocks, cell, map);
         if (rock.def.rotatable)
         {
             rock.Rotation = Rot4.Random;
@@ -107,7 +104,6 @@ public class CompRoofBreakerExplosive : CompMiningExplosive
             for (var j = thingList.Count - 1; j >= 0; j--)
             {
                 var thing = thingList[j];
-                //map.roofCollapseBuffer.Notify_Crushed(thing);
                 DamageInfo dinfo;
                 if (thing is Pawn pawn)
                 {

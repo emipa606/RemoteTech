@@ -72,6 +72,6 @@ public class CompWiredDetonationCrossing : CompWiredDetonationTransmitter
 
     public override void PrintForDetonationGrid(SectionLayer layer)
     {
-        Resources.Graphics.DetWireOverlayCrossing.Print(layer, parent, 0f);
+        ResourcesClass.Graphics.DetWireOverlayCrossing.Print(layer, parent, 0f);
     }
 }

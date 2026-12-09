@@ -7,9 +7,9 @@ namespace RemoteTech;
 /// </summary>
 public class CompRandomResourceLeaver : ThingComp
 {
-    public override void PostDestroy(DestroyMode mode, Map map)
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
-        base.PostDestroy(mode, map);
+        base.PostDestroy(mode, previousMap);
         var leaverProps = props as CompProperties_RandomResourceLeaver;
         if (leaverProps?.thingDef == null)
         {
@@ -29,6 +29,6 @@ public class CompRandomResourceLeaver : ThingComp
 
         var drop = ThingMaker.MakeThing(leaverProps.thingDef);
         drop.stackCount = amount;
-        GenPlace.TryPlaceThing(drop, parent.Position, map, ThingPlaceMode.Near);
+        GenPlace.TryPlaceThing(drop, parent.Position, previousMap, ThingPlaceMode.Near);
     }
 }

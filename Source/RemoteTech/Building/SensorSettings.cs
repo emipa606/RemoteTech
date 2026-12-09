@@ -7,7 +7,7 @@ namespace RemoteTech;
 /// <summary>
 ///     A wrapper for the proximity sensor settings, for easy change detection
 /// </summary>
-public class SensorSettings : IExposable, IEquatable<SensorSettings>
+public sealed class SensorSettings : IExposable, IEquatable<SensorSettings>
 {
     public bool AlternativeSound;
     public float CooldownTime = 10f;

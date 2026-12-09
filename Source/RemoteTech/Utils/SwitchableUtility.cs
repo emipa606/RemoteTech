@@ -40,7 +40,7 @@ public static class SwitchableUtility
                 return;
             }
 
-            thing.ToggleDesignation(Resources.Designation.rxSwitchThing, thing.WantsSwitching());
+            thing.ToggleDesignation(ResourcesClass.Designation.rxSwitchThing, thing.WantsSwitching());
         }
 
         public bool WantsSwitching()
@@ -50,12 +50,9 @@ public static class SwitchableUtility
 
         public void TrySwitch()
         {
-            foreach (var s in SwitchablesOnThing(thing))
+            foreach (var s in SwitchablesOnThing(thing).Where(s => s.WantsSwitch()))
             {
-                if (s.WantsSwitch())
-                {
-                    s.DoSwitch();
-                }
+                s.DoSwitch();
             }
         }
     }

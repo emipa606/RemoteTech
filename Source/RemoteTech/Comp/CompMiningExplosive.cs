@@ -89,7 +89,7 @@ public class CompMiningExplosive : CompCustomExplosive
 
         if (affectedMineables >= MinAffectedCellsToTriggerCaveInSound)
         {
-            Resources.Sound.rxMiningCavein.PlayOneShot(new TargetInfo(parentPosition, parentMap));
+            ResourcesClass.Sound.rxMiningCavein.PlayOneShot(new TargetInfo(parentPosition, parentMap));
         }
     }
 
@@ -114,7 +114,7 @@ public class CompMiningExplosive : CompCustomExplosive
             {
                 // resource rocks
                 breakingPowerRemaining -= thing.HitPoints * MiningProps.resourceBreakingCost;
-                DamageResourceHolder(thing, explosive.GetStatValue(Resources.Stat.rxExplosiveMiningYield));
+                DamageResourceHolder(thing, explosive.GetStatValue(ResourcesClass.Stat.rxExplosiveMiningYield));
                 BreakMineableAndYieldResources(thing);
                 affected = true;
             }
@@ -130,7 +130,7 @@ public class CompMiningExplosive : CompCustomExplosive
                 }
 
                 if (rockBuildingDef.mineableThing == null ||
-                    !(Rand.Value < explosive.GetStatValue(Resources.Stat.rxExplosiveChunkYield)))
+                    !(Rand.Value < explosive.GetStatValue(ResourcesClass.Stat.rxExplosiveChunkYield)))
                 {
                     return true;
                 }
@@ -153,7 +153,7 @@ public class CompMiningExplosive : CompCustomExplosive
             // trees
             breakingPowerRemaining -= thing.HitPoints * MiningProps.woodBreakingCost;
             var tree = (Plant)thing;
-            DamageResourceHolder(tree, explosive.GetStatValue(Resources.Stat.rxExplosiveWoodYield));
+            DamageResourceHolder(tree, explosive.GetStatValue(ResourcesClass.Stat.rxExplosiveWoodYield));
             var yield = tree.YieldNow();
             if (yield > 0)
             {

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -24,12 +25,9 @@ public class Building_MiningExplosiveSquare : Building_MiningExplosive
             (radiusInt * 2) + 1);
         if (radiusInt > 0)
         {
-            foreach (var cell in cellRect)
+            foreach (var cell in cellRect.Where(c => !corners.Contains(c)))
             {
-                if (!corners.Contains(cell))
-                {
-                    finalCells.Add(cell);
-                }
+                finalCells.Add(cell);
             }
         }
         else

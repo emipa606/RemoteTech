@@ -8,8 +8,6 @@ public class TickDelayScheduler
 {
     private readonly LinkedList<SchedulerEntry> entries = [];
 
-    //public int lastProcessedTick = -1;
-
     public int lastProcessedTick;
 
     internal TickDelayScheduler()
@@ -18,9 +16,7 @@ public class TickDelayScheduler
 
     internal void Initialize(int currentTick)
     {
-        //Log.Message("Initialize");
         lastProcessedTick = currentTick;
-        //Log.Message($"Last processed tick: {lastProcessedTick}");
         entries.Clear();
     }
 
@@ -72,14 +68,12 @@ public class TickDelayScheduler
             throw new NullReferenceException("callback cannot be null");
         }
 
-        if (dueInTicks < 0)
+        switch (dueInTicks)
         {
-            throw new Exception("invalid dueInTicks value: " + dueInTicks);
-        }
-
-        if (dueInTicks == 0 && repeat)
-        {
-            throw new Exception("Cannot schedule repeating callback with 0 delay");
+            case < 0:
+                throw new Exception("invalid dueInTicks value: " + dueInTicks);
+            case 0 when repeat:
+                throw new Exception("Cannot schedule repeating callback with 0 delay");
         }
 
         var schedulerEntry = new SchedulerEntry(callback, dueInTicks, owner, lastProcessedTick + dueInTicks, repeat);

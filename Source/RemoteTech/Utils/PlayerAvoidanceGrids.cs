@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using RemoteTech.Patches;
 using RimWorld;
+using Unity.Collections;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace RemoteTech;
 
@@ -63,14 +66,56 @@ public static class PlayerAvoidanceGrids
         }
     }
 
-    public static ByteGrid TryGetByteGridForMap(Map map)
+    public static AvoidGrid TryGetAvoidGridForMap(Map map)
     {
         if (map == null || !TryGetGridForMap(map.uniqueID, out var grid))
         {
             return null;
         }
 
-        return grid.byteGrid;
+        var avoid = new AvoidGrid(map);
+
+        try
+        {
+            var avoidType = typeof(AvoidGrid);
+            var gridField = avoidType.GetField("grid", BindingFlags.NonPublic | BindingFlags.Instance);
+            var gridDirtyField = avoidType.GetField("gridDirty", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            if (gridField == null || gridDirtyField == null)
+            {
+                return avoid;
+            }
+
+            var nativeArrayObj = gridField.GetValue(avoid);
+
+            var numCells = map.cellIndices.NumGridCells;
+            for (var i = 0; i < numCells; i++)
+            {
+                var cell = map.cellIndices.IndexToCell(i);
+                var value = grid.byteGrid[i];
+
+                var indexer = avoidType.GetProperty("Item");
+                var setMethod = indexer?.GetSetMethod(true);
+                if (setMethod != null)
+                {
+                    setMethod.Invoke(avoid, [cell, value]);
+                }
+                else
+                {
+                    var nativeArray = (NativeArray<byte>)(nativeArrayObj ?? new NativeArray<byte>());
+                    nativeArray[i] = value;
+                    gridField.SetValue(avoid, nativeArray);
+                }
+            }
+
+            gridDirtyField.SetValue(avoid, false);
+        }
+        catch (Exception)
+        {
+            return avoid;
+        }
+
+        return avoid;
     }
 
     private static bool ShouldAvoidCell(Map map, IntVec3 cell)

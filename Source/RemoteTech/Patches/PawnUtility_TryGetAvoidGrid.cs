@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace RemoteTech.Patches;
 
@@ -11,11 +12,11 @@ namespace RemoteTech.Patches;
 [HarmonyPatch(typeof(PawnUtility), nameof(PawnUtility.TryGetAvoidGrid))]
 internal static class PawnUtility_TryGetAvoidGrid
 {
-    public static void Postfix(this Pawn p, ref ByteGrid grid)
+    public static void Postfix(this Pawn p, ref AvoidGrid grid)
     {
         if (grid == null && p?.Map != null && PlayerAvoidanceGrids.PawnHasPlayerAvoidanceGridKnowledge(p))
         {
-            grid = PlayerAvoidanceGrids.TryGetByteGridForMap(p.Map);
+            grid = PlayerAvoidanceGrids.TryGetAvoidGridForMap(p.Map);
         }
     }
 }

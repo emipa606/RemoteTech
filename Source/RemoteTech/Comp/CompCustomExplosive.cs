@@ -91,10 +91,10 @@ public class CompCustomExplosive : ThingComp
         }
     }
 
-    public override void PostPreApplyDamage(ref DamageInfo dInfo, out bool absorbed)
+    public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
     {
         absorbed = false;
-        if (dInfo.Def.ExternalViolenceFor(parent) && dInfo.Amount >= parent.HitPoints)
+        if (dinfo.Def.ExternalViolenceFor(parent) && dinfo.Amount >= parent.HitPoints)
         {
             Detonate();
             if (parent.Destroyed)
@@ -102,15 +102,19 @@ public class CompCustomExplosive : ThingComp
                 absorbed = true;
             }
         }
-        else if (wickStarted && (dInfo.Def == DamageDefOf.Stun || wickIsSilent && dInfo.Def == DamageDefOf.EMP))
+        else
         {
-            // silent wick can be stopped by EMP
-            StopWick();
-        }
-        else if (!wickStarted && StartWickThreshold != 0 && parent.HitPoints <= StartWickThreshold &&
-                 dInfo.Def.ExternalViolenceFor(parent))
-        {
-            StartWick(false);
+            switch (wickStarted)
+            {
+                case true when dinfo.Def == DamageDefOf.Stun || wickIsSilent && dinfo.Def == DamageDefOf.EMP:
+                    // silent wick can be stopped by EMP
+                    StopWick();
+                    break;
+                case false when StartWickThreshold != 0 && parent.HitPoints <= StartWickThreshold &&
+                                dinfo.Def.ExternalViolenceFor(parent):
+                    StartWick(false);
+                    break;
+            }
         }
     }
 

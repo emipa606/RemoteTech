@@ -29,8 +29,6 @@ public class CompWiredDetonationReceiver : CompDetonationGridNode
         // check if valid
         if (tickDelayScheduler == null || tickDelayScheduler.lastProcessedTick < 0)
         {
-            //Log.Message($"Last processed tick: {tickDelayScheduler?.lastProcessedTick}");
-            //Log.Warning("TickDelayScheduler is either null or not initialized.");
             throw new Exception("TickDelayScheduler is either null or not initialized");
         }
 

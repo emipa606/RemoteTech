@@ -43,8 +43,8 @@ public class CompStatSolarGenerator : CompPowerPlantSolar
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
-        statPowerConsumption = parent.GetCachedStat(Resources.Stat.rxPowerConsumption);
-        statSunExposure = parent.GetCachedStat(Resources.Stat.rxSunExposure);
+        statPowerConsumption = parent.GetCachedStat(ResourcesClass.Stat.rxPowerConsumption);
+        statSunExposure = parent.GetCachedStat(ResourcesClass.Stat.rxSunExposure);
     }
 
     public override void PostExposeData()

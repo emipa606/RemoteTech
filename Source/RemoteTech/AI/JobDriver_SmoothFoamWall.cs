@@ -31,7 +31,7 @@ public class JobDriver_SmoothFoamWall : JobDriver
             yield break;
         }
 
-        this.FailOn(() => !wall.Spawned || !wall.HasDesignation(Resources.Designation.rxFoamWallSmooth));
+        this.FailOn(() => !wall.Spawned || !wall.HasDesignation(ResourcesClass.Designation.rxFoamWallSmooth));
         yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
         var doWork = new Toil
         {
@@ -48,7 +48,7 @@ public class JobDriver_SmoothFoamWall : JobDriver
                 return;
             }
 
-            wall.ToggleDesignation(Resources.Designation.rxFoamWallSmooth, false);
+            wall.ToggleDesignation(ResourcesClass.Designation.rxFoamWallSmooth, false);
             wall.ApplySmoothing();
             EndJobWith(JobCondition.Succeeded);
         };

@@ -38,7 +38,7 @@ public class Building_FoamBlob : Building
 
         SetFactionDirect(Faction.OfPlayer);
         ticksUntilHardened = foamProps.ticksToHarden.RandomInRange;
-        Resources.Sound.rxFoamSpray.PlayOneShot(this);
+        ResourcesClass.Sound.rxFoamSpray.PlayOneShot(this);
         PrimeSpawnAnimation();
         justCreated = false;
         ticksUntilNextSpread = foamProps.ticksBetweenSpreading.RandomInRange;
@@ -77,7 +77,7 @@ public class Building_FoamBlob : Building
         var wallTile = ThingMaker.MakeThing(foamProps.hardenedDef);
         wallTile.SetFactionDirect(Faction.OfPlayer);
         GenPlace.TryPlaceThing(wallTile, pos, map, ThingPlaceMode.Direct);
-        Resources.Sound.rxFoamSolidify.PlayOneShot(this);
+        ResourcesClass.Sound.rxFoamSolidify.PlayOneShot(this);
     }
 
     protected override void Tick()

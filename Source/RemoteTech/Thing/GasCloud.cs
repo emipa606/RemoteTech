@@ -62,7 +62,6 @@ public class GasCloud : Thing
         interpolatedScale = new ValueInterpolator();
         interpolatedRotation = new ValueInterpolator();
     }
-    //
 
     public float Concentration => concentration;
 
@@ -120,8 +119,6 @@ public class GasCloud : Thing
         // check if valid
         if (tickDelayScheduler == null || tickDelayScheduler.lastProcessedTick < 0)
         {
-            //Log.Message($"Last processed tick: {tickDelayScheduler?.lastProcessedTick}");
-            //Log.Warning("TickDelayScheduler is either null or not initialized.");
             throw new Exception("TickDelayScheduler is either null or not initialized");
         }
 
@@ -134,7 +131,6 @@ public class GasCloud : Thing
                 distributedTickScheduler.RegisterTickability(GasTick, gasProps.GastickInterval,
                     this)
             , 1, this);
-        //PlayerAvoidanceGrids.AddAvoidanceSource(this, AvoidanceGridPathCost);
     }
 
     public override void ExposeData()
@@ -422,21 +418,23 @@ public class GasCloud : Thing
         var thingList = map.thingGrid.ThingsListAtFast(pos);
         foreach (var thing in thingList)
         {
-            // check for conditionally traversable buildings
-            if (thing is Building building)
+            switch (thing)
             {
-                TraversibleBuildings.TryGetValue(building.GetType(), out var travTest);
-                if (travTest != null && !travTest(building, sourceCloud))
+                // check for conditionally traversable buildings
+                case Building building:
                 {
-                    return false;
-                }
-            }
+                    TraversibleBuildings.TryGetValue(building.GetType(), out var travTest);
+                    if (travTest != null && !travTest(building, sourceCloud))
+                    {
+                        return false;
+                    }
 
-            // check for more concentrated gases of a different def
-            if (thing is GasCloud cloud && cloud.def != sourceCloud.def &&
-                sourceCloud.concentration < cloud.concentration)
-            {
-                return false;
+                    break;
+                }
+                // check for more concentrated gases of a different def
+                case GasCloud cloud when cloud.def != sourceCloud.def &&
+                                         sourceCloud.concentration < cloud.concentration:
+                    return false;
             }
         }
 

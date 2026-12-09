@@ -69,9 +69,9 @@ public class Building_ProximitySensor : Building, ISwitchable, ISensorSettingsPr
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
-        angleStat = this.GetCachedStat(Resources.Stat.rxSensorAngle);
-        speedStat = this.GetCachedStat(Resources.Stat.rxSensorSpeed);
-        rangeStat = this.GetCachedStat(Resources.Stat.rxSensorRange);
+        angleStat = this.GetCachedStat(ResourcesClass.Stat.rxSensorAngle);
+        speedStat = this.GetCachedStat(ResourcesClass.Stat.rxSensorSpeed);
+        rangeStat = this.GetCachedStat(ResourcesClass.Stat.rxSensorRange);
         powerComp = GetComp<CompPowerTrader>();
         wiredComp = GetComp<CompWiredDetonationSender>();
         wirelessComp = GetComp<CompWirelessDetonationGridNode>();
@@ -216,7 +216,7 @@ public class Building_ProximitySensor : Building, ISwitchable, ISensorSettingsPr
         {
             defaultLabel = "proxSensor_settings".Translate() +
                            (WantsSwitch() ? "RemoteExplosive_channel_switching".Translate() : TaggedString.Empty),
-            icon = Resources.Textures.rxUISensorSettings,
+            icon = ResourcesClass.Textures.rxUISensorSettings,
             action = OpenSettingsDialog
         };
         foreach (var gizmo in base.GetGizmos())
@@ -258,7 +258,7 @@ public class Building_ProximitySensor : Building, ISwitchable, ISensorSettingsPr
                     Vector3.one * 2f) *
                 Matrix4x4.TRS(new Vector3(0.5f, 0, 0.5f), Quaternion.identity, Vector3.one);
         Graphics.DrawMesh(MeshPool.plane10, m,
-            MaterialPool.MatFrom(Resources.Textures.rxProximitySensorArc, ShaderDatabase.TransparentPostLight,
+            MaterialPool.MatFrom(ResourcesClass.Textures.rxProximitySensorArc, ShaderDatabase.TransparentPostLight,
                 Color.white), 0);
     }
 
@@ -286,7 +286,9 @@ public class Building_ProximitySensor : Building, ISwitchable, ISensorSettingsPr
             ? "proxSensor_message".Translate(pawn.LabelShortCap)
             : "proxSensor_messageName".Translate(settings.Name, pawn.LabelShort);
         Messages.Message(message, pawn,
-            settings.AlternativeSound ? Resources.MessageType.rxSensorTwo : Resources.MessageType.rxSensorOne);
+            settings.AlternativeSound
+                ? ResourcesClass.MessageType.rxSensorTwo
+                : ResourcesClass.MessageType.rxSensorOne);
     }
 
     private void UpdateUpgradeableStuff()

@@ -13,7 +13,7 @@ public class Designator_SelectDetonatorWire : Designator
     public Designator_SelectDetonatorWire()
     {
         hotKey = KeyBindingDefOf.Misc10;
-        icon = Resources.Textures.rxUISelectWire;
+        icon = ResourcesClass.Textures.rxUISelectWire;
         useMouseIcon = true;
         defaultLabel = "WireDesignator_label".Translate();
         defaultDesc = "WireDesignator_desc".Translate();
@@ -75,20 +75,7 @@ public class Designator_SelectDetonatorWire : Designator
     public override AcceptanceReport CanDesignateCell(IntVec3 loc)
     {
         var contents = Map.thingGrid.ThingsListAt(loc);
-        if (contents == null)
-        {
-            return false;
-        }
-
-        foreach (var thing in contents)
-        {
-            if (IsSelectable(thing))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return contents != null && contents.Any(IsSelectable);
     }
 
     public override AcceptanceReport CanDesignateThing(Thing t)

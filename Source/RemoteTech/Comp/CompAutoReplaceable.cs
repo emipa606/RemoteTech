@@ -60,13 +60,13 @@ public class CompAutoReplaceable : ThingComp, IAutoReplaceExposable
         }
     }
 
-    public override void PostDestroy(DestroyMode mode, Map map)
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
     {
-        base.PostDestroy(mode, map);
+        base.PostDestroy(mode, previousMap);
         var applyOnVanish = props is CompProperties_AutoReplaceable { applyOnVanish: true };
         if (AutoReplaceEnabled && (mode == DestroyMode.KillFinalize || applyOnVanish && mode == DestroyMode.Vanish))
         {
-            map.GetComponent<MapComponent_RemoteTech>().ReplaceWatcher.ScheduleReplacement(this);
+            previousMap.GetComponent<MapComponent_RemoteTech>().ReplaceWatcher.ScheduleReplacement(this);
         }
     }
 
@@ -83,10 +83,10 @@ public class CompAutoReplaceable : ThingComp, IAutoReplaceExposable
         {
             toggleAction = ReplaceGizmoAction,
             isActive = () => AutoReplaceEnabled,
-            icon = Resources.Textures.rxUIAutoReplace,
+            icon = ResourcesClass.Textures.rxUIAutoReplace,
             defaultLabel = AutoReplaceButtonLabel,
             defaultDesc = AutoReplaceButtonDesc,
-            hotKey = Resources.KeyBinging.rxAutoReplace
+            hotKey = ResourcesClass.KeyBinging.rxAutoReplace
         };
         return replaceGizmo;
     }

@@ -30,7 +30,7 @@ public class PlaceWorker_GasVent : PlaceWorker
     private static void DrawArrow(IntVec3 pos, Rot4 rot, Color color)
     {
         var material =
-            MaterialPool.MatFrom(Resources.Textures.rxGasVentArrow, ShaderDatabase.TransparentPostLight, color);
+            MaterialPool.MatFrom(ResourcesClass.Textures.rxGasVentArrow, ShaderDatabase.TransparentPostLight, color);
         Graphics.DrawMesh(MeshPool.plane10, pos.ToVector3ShiftedWithAltitude(AltitudeLayer.MetaOverlays), rot.AsQuat,
             material, 0);
     }

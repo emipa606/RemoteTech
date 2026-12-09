@@ -39,12 +39,12 @@ public static class RemoteTechUtility
 
     public static ChannelType GetChannelsUnlockLevel()
     {
-        if (Resources.Research.rxChannelsAdvanced.IsFinished)
+        if (ResourcesClass.Research.rxChannelsAdvanced.IsFinished)
         {
             return ChannelType.Advanced;
         }
 
-        return Resources.Research.rxChannels.IsFinished ? ChannelType.Basic : ChannelType.None;
+        return ResourcesClass.Research.rxChannels.IsFinished ? ChannelType.Basic : ChannelType.None;
     }
 
     public static Gizmo GetChannelGizmo(int desiredChannel, int currentChannel, Action<int> activateCallback,
@@ -84,8 +84,6 @@ public static class RemoteTechUtility
         // check if valid
         if (tickDelayScheduler == null || tickDelayScheduler.lastProcessedTick < 0)
         {
-            //Log.Message($"Last processed tick: {tickDelayScheduler?.lastProcessedTick}");
-            //Log.Warning("TickDelayScheduler is either null or not initialized.");
             throw new Exception("TickDelayScheduler is either null or not initialized");
         }
 
@@ -123,21 +121,21 @@ public static class RemoteTechUtility
 
         var results = new Dictionary<int, List<IWirelessDetonationReceiver>>();
         var sample = comp.FindReceiversInNetworkRange();
-        foreach (var pair in sample)
+        foreach (var receiver in sample.Select(pair => pair.Receiver))
         {
-            if (!pair.Receiver.CanReceiveWirelessSignal)
+            if (!receiver.CanReceiveWirelessSignal)
             {
                 continue;
             }
 
-            results.TryGetValue(pair.Receiver.CurrentChannel, out var list);
+            results.TryGetValue(receiver.CurrentChannel, out var list);
             if (list == null)
             {
                 list = [];
-                results[pair.Receiver.CurrentChannel] = list;
+                results[receiver.CurrentChannel] = list;
             }
 
-            list.Add(pair.Receiver);
+            list.Add(receiver);
         }
 
         return results;
@@ -163,7 +161,7 @@ public static class RemoteTechUtility
                 detonator.WantsDetonation = true;
             }
 
-            var job = JobMaker.MakeJob(Resources.Job.rxDetonateExplosives, detonatorThing);
+            var job = JobMaker.MakeJob(ResourcesClass.Job.rxDetonateExplosives, detonatorThing);
             pawn.jobs.TryTakeOrderedJob(job);
         });
         if (!pawn.Map.reservationManager.IsReservedAndRespected(detonatorThing, pawn))

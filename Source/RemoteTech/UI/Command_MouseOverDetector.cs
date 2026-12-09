@@ -11,7 +11,7 @@ public class Command_MouseOverDetector : Command_Action
 {
     public Action mouseOverCallback;
 
-    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms renderParams)
+    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
     {
         var rect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), Height);
         if (Mouse.IsOver(rect) && mouseOverCallback != null)
@@ -19,6 +19,6 @@ public class Command_MouseOverDetector : Command_Action
             mouseOverCallback();
         }
 
-        return base.GizmoOnGUI(topLeft, maxWidth, renderParams);
+        return base.GizmoOnGUI(topLeft, maxWidth, parms);
     }
 }

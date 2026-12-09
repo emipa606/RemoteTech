@@ -145,7 +145,7 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
         base.ReceiveCompSignal(signal);
         if (signal == CompChannelSelector.ChannelChangedSignal)
         {
-            Resources.Sound.rxChannelChange.PlayOneShot(this);
+            ResourcesClass.Sound.rxChannelChange.PlayOneShot(this);
         }
     }
 
@@ -157,7 +157,7 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
         }
 
         DrawFlareOverlay(true);
-        Resources.Sound.rxArmed.PlayOneShot(this);
+        ResourcesClass.Sound.rxArmed.PlayOneShot(this);
         desiredArmState = true;
         isArmed = true;
     }
@@ -180,10 +180,10 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
         {
             toggleAction = ArmGizmoAction,
             isActive = () => desiredArmState,
-            icon = Resources.Textures.rxUIArm,
+            icon = ResourcesClass.Textures.rxUIArm,
             defaultLabel = ArmButtonLabel,
             defaultDesc = ArmButtonDesc,
-            hotKey = Resources.KeyBinging.rxArm
+            hotKey = ResourcesClass.KeyBinging.rxArm
         };
         yield return armGizmo;
 
@@ -217,7 +217,7 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
                         Arm();
                     }
                 },
-                icon = Resources.Textures.rxUIArm,
+                icon = ResourcesClass.Textures.rxUIArm,
                 defaultLabel = "DEV: Toggle armed"
             };
             yield return new Command_Action
@@ -227,7 +227,7 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
                     Arm();
                     LightFuse();
                 },
-                icon = Resources.Textures.rxUIDetonate,
+                icon = ResourcesClass.Textures.rxUIDetonate,
                 defaultLabel = "DEV: Detonate now"
             };
         }
@@ -314,7 +314,9 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
     private void DrawFlareOverlay(bool useStrong)
     {
         ticksSinceFlare = 0;
-        var overlay = useStrong ? Resources.Graphics.FlareOverlayStrong : Resources.Graphics.FlareOverlayNormal;
+        var overlay = useStrong
+            ? ResourcesClass.Graphics.FlareOverlayStrong
+            : ResourcesClass.Graphics.FlareOverlayNormal;
         RemoteTechUtility.DrawFlareOverlay(overlay, DrawPos, BlinkerData);
     }
 
@@ -322,6 +324,6 @@ public class Building_RemoteExplosive : Building, ISwitchable, IWirelessDetonati
     {
         var beepInfo = SoundInfo.InMap(this);
         beepInfo.pitchFactor = pitch;
-        Resources.Sound.rxBeep.PlayOneShot(beepInfo);
+        ResourcesClass.Sound.rxBeep.PlayOneShot(beepInfo);
     }
 }

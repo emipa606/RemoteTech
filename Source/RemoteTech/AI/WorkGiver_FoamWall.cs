@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -12,15 +13,16 @@ public class WorkGiver_FoamWall : WorkGiver_Scanner
 {
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        var designations = pawn.Map.designationManager.SpawnedDesignationsOfDef(Resources.Designation.rxFoamWallSmooth);
-        foreach (var designation in designations)
+        var designations =
+            pawn.Map.designationManager.SpawnedDesignationsOfDef(ResourcesClass.Designation.rxFoamWallSmooth);
+        foreach (var thing in designations.Select(d => d.target.Thing))
         {
-            if (designation.target.Thing == null)
+            if (thing == null)
             {
                 continue;
             }
 
-            yield return designation.target.Thing;
+            yield return thing;
         }
     }
 
@@ -32,6 +34,6 @@ public class WorkGiver_FoamWall : WorkGiver_Scanner
             return null;
         }
 
-        return JobMaker.MakeJob(Resources.Job.rxSmoothFoamWall, t);
+        return JobMaker.MakeJob(ResourcesClass.Job.rxSmoothFoamWall, t);
     }
 }

@@ -81,13 +81,9 @@ public abstract class GasCloud_AffectThing : GasCloud
             return 1f;
         }
 
-        var apparel = pawn.apparel.WornApparel;
-        foreach (var item in apparel)
+        if (pawn.apparel.WornApparel.Any(apparel => Props.immunizingApparelDefs.Contains(apparel.def)))
         {
-            if (Props.immunizingApparelDefs.Contains(item.def))
-            {
-                return 1f - Props.immunizingApparelPower;
-            }
+            return 1f - Props.immunizingApparelPower;
         }
 
         return 1f;

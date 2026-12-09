@@ -46,14 +46,14 @@ public class CompWirelessDetonationGridNode : ThingComp
 
     private bool CanTransmit => Enabled && powerComp == null || powerComp.PowerOn;
 
-    private float Radius => parent.GetStatValue(Resources.Stat.rxSignalRange);
+    private float Radius => parent.GetStatValue(ResourcesClass.Stat.rxSignalRange);
 
     public IntVec3 Position => RemoteTechUtility.GetHighestHolderInMap(parent).Position;
 
     public static IEnumerable<CompWirelessDetonationGridNode> GetPotentialNeighborsFor(ThingDef def, IntVec3 pos,
         Map map)
     {
-        var radius = def.GetStatValueAbstract(Resources.Stat.rxSignalRange);
+        var radius = def.GetStatValueAbstract(ResourcesClass.Stat.rxSignalRange);
         if (!(radius > 0f))
         {
             yield break;

@@ -14,7 +14,7 @@ public class WorkGiver_SwitchableThing : WorkGiver_Scanner
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        var things = pawn.Map.designationManager.SpawnedDesignationsOfDef(Resources.Designation.rxSwitchThing);
+        var things = pawn.Map.designationManager.SpawnedDesignationsOfDef(ResourcesClass.Designation.rxSwitchThing);
         foreach (var des in things)
         {
             yield return des.target.Thing;
@@ -37,7 +37,7 @@ public class WorkGiver_SwitchableThing : WorkGiver_Scanner
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        var jobDef = Resources.Job.rxSwitchThing;
+        var jobDef = ResourcesClass.Job.rxSwitchThing;
         return JobMaker.MakeJob(jobDef, t);
     }
 }

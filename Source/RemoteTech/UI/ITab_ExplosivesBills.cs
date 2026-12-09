@@ -69,7 +69,7 @@ public class ITab_ExplosivesBills : ITab_Bills
         var infoRect = new Rect(rowRect.xMax - InfoBtnSize, rowRect.y + ((rowRect.height - InfoBtnSize) / 2f),
             InfoBtnSize, InfoBtnSize);
         TooltipHandler.TipRegion(infoRect, "BillsTab_Materials_info".Translate());
-        GUI.DrawTexture(infoRect, Resources.Textures.InfoButtonIcon);
+        GUI.DrawTexture(infoRect, ResourcesClass.Textures.InfoButtonIcon);
 
         var recipesRect = new Rect(canvasRect.x, canvasRect.y + settingsRect.height + Spacing, canvasRect.width,
             canvasRect.height - (settingsRect.height + Spacing));
@@ -93,7 +93,7 @@ public class ITab_ExplosivesBills : ITab_Bills
                 var researchTip = "";
                 if (locked)
                 {
-                    researchTip = "BillsTab_ResearchRequired".Translate(recipe.researchPrerequisite.label);
+                    researchTip = "BillsTab_ResearchRequired".Translate(recipe.researchPrerequisite?.label);
                 }
 
                 var recipe1 = recipe;
